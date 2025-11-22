@@ -26,10 +26,10 @@ const ProjectsWindow = () => {
               key={category}
               onClick={() => setSelectedCategory(category)}
               className={cn(
-                "w-full text-left px-3 py-2 rounded-lg text-sm transition-colors",
+                "w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all",
                 selectedCategory === category
-                  ? "bg-blue-600 text-white"
-                  : "text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200"
+                  ? "bg-blue-600/90 text-white shadow-lg shadow-blue-600/30"
+                  : "text-white/70 hover:bg-white/10 hover:text-white"
               )}
             >
               {category}

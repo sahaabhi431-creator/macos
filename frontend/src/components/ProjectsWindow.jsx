@@ -18,9 +18,9 @@ const ProjectsWindow = () => {
   return (
     <div className="h-full flex">
       {/* Sidebar */}
-      <div className="w-48 bg-zinc-900/50 border-r border-zinc-700/50 p-4">
+      <div className="w-52 border-r border-white/10 p-4" style={{ background: 'rgba(0, 0, 0, 0.2)' }}>
         <div className="space-y-1">
-          <h3 className="text-xs font-semibold text-zinc-500 uppercase mb-3">Projects</h3>
+          <h3 className="text-xs font-bold text-white/50 uppercase tracking-wider mb-4">Projects</h3>
           {categories.map((category) => (
             <button
               key={category}

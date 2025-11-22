@@ -41,28 +41,28 @@ const ProjectsWindow = () => {
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
         {/* Toolbar */}
-        <div className="h-12 bg-zinc-900/30 border-b border-zinc-700/50 flex items-center justify-between px-4">
-          <div className="flex items-center gap-2">
+        <div className="h-12 border-b border-white/10 flex items-center justify-between px-5" style={{ background: 'rgba(0, 0, 0, 0.15)' }}>
+          <div className="flex items-center gap-1">
             <button
               onClick={() => setViewMode('grid')}
               className={cn(
-                "p-2 rounded-lg transition-colors",
-                viewMode === 'grid' ? "bg-zinc-700 text-white" : "text-zinc-400 hover:bg-zinc-800/50"
+                "p-2 rounded-lg transition-all",
+                viewMode === 'grid' ? "bg-white/15 text-white" : "text-white/60 hover:bg-white/10 hover:text-white"
               )}
             >
-              <Grid3x3 className="w-4 h-4" />
+              <Grid3x3 className="w-4 h-4" strokeWidth={2} />
             </button>
             <button
               onClick={() => setViewMode('list')}
               className={cn(
-                "p-2 rounded-lg transition-colors",
-                viewMode === 'list' ? "bg-zinc-700 text-white" : "text-zinc-400 hover:bg-zinc-800/50"
+                "p-2 rounded-lg transition-all",
+                viewMode === 'list' ? "bg-white/15 text-white" : "text-white/60 hover:bg-white/10 hover:text-white"
               )}
             >
-              <List className="w-4 h-4" />
+              <List className="w-4 h-4" strokeWidth={2} />
             </button>
           </div>
-          <span className="text-sm text-zinc-400">{filteredProjects.length} projects</span>
+          <span className="text-sm text-white/60 font-medium">{filteredProjects.length} projects</span>
         </div>
 
         {/* Projects Grid/List */}

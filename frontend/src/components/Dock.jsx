@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, Mail, FileText, Terminal, Github, Linkedin, FolderOpen } from 'lucide-react';
+import { Image, Mail, FileText, Terminal, Github, Linkedin } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 const DockIcon = ({ icon: Icon, label, onClick, active }) => {
@@ -8,7 +8,7 @@ const DockIcon = ({ icon: Icon, label, onClick, active }) => {
   return (
     <div className="relative flex flex-col items-center">
       {isHovered && (
-        <div className="absolute -top-12 bg-zinc-800/95 backdrop-blur-sm px-3 py-1.5 rounded-lg text-white text-xs whitespace-nowrap shadow-xl border border-zinc-700/50">
+        <div className="absolute -top-14 bg-black/80 backdrop-blur-xl px-3 py-2 rounded-lg text-white text-xs whitespace-nowrap shadow-2xl border border-white/10 animate-in fade-in zoom-in-95 duration-200">
           {label}
         </div>
       )}
@@ -17,15 +17,21 @@ const DockIcon = ({ icon: Icon, label, onClick, active }) => {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className={cn(
-          "w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-200 relative",
-          "hover:scale-125 hover:-translate-y-2",
-          active ? "bg-zinc-700/80" : "bg-zinc-800/80",
-          "backdrop-blur-sm border border-zinc-700/50 shadow-lg"
+          "w-16 h-16 rounded-2xl flex items-center justify-center relative group",
+          "transition-all duration-300 ease-out",
+          "hover:scale-[1.3] hover:-translate-y-3",
+          active ? "bg-white/15" : "bg-white/10"
         )}
+        style={{
+          backdropFilter: 'blur(20px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+          border: '0.5px solid rgba(255, 255, 255, 0.2)',
+          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 16px -4px rgba(0, 0, 0, 0.3)'
+        }}
       >
-        <Icon className="w-7 h-7 text-zinc-300" />
+        <Icon className="w-8 h-8 text-white/90 group-hover:text-white transition-colors" strokeWidth={1.5} />
         {active && (
-          <div className="absolute -bottom-1 w-1 h-1 rounded-full bg-zinc-400"></div>
+          <div className="absolute -bottom-2 w-1.5 h-1.5 rounded-full bg-white/60"></div>
         )}
       </button>
     </div>
@@ -44,7 +50,15 @@ const Dock = ({ onIconClick, activeWindows }) => {
 
   return (
     <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50">
-      <div className="bg-zinc-900/60 backdrop-blur-2xl rounded-2xl px-3 py-2.5 border border-zinc-700/50 shadow-2xl">
+      <div 
+        className="rounded-2xl px-4 py-3 dock-glow"
+        style={{
+          background: 'rgba(255, 255, 255, 0.1)',
+          backdropFilter: 'blur(40px) saturate(200%)',
+          WebkitBackdropFilter: 'blur(40px) saturate(200%)',
+          border: '0.5px solid rgba(255, 255, 255, 0.18)'
+        }}
+      >
         <div className="flex items-end gap-2">
           {dockItems.map((item) => (
             <DockIcon

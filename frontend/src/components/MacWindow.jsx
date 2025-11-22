@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Minus, Maximize2, GripHorizontal } from 'lucide-react';
+import { X, Minus, Maximize2 } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 const MacWindow = ({ 
@@ -7,7 +7,6 @@ const MacWindow = ({
   children, 
   onClose, 
   onMinimize,
-  onMaximize,
   initialPosition = { x: 100, y: 100 },
   initialSize = { width: 800, height: 600 },
   icon,
@@ -18,7 +17,6 @@ const MacWindow = ({
   const [position, setPosition] = useState(initialPosition);
   const [size, setSize] = useState(initialSize);
   const [isDragging, setIsDragging] = useState(false);
-  const [isResizing, setIsResizing] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [isMaximized, setIsMaximized] = useState(false);
   const windowRef = useRef(null);
@@ -44,11 +42,10 @@ const MacWindow = ({
 
   const handleMouseUp = () => {
     setIsDragging(false);
-    setIsResizing(false);
   };
 
   useEffect(() => {
-    if (isDragging || isResizing) {
+    if (isDragging) {
       document.addEventListener('mousemove', handleMouseMove);
       document.addEventListener('mouseup', handleMouseUp);
       return () => {
@@ -56,13 +53,13 @@ const MacWindow = ({
         document.removeEventListener('mouseup', handleMouseUp);
       };
     }
-  }, [isDragging, isResizing, dragStart]);
+  }, [isDragging, dragStart]);
 
   const handleMaximize = () => {
     if (!isMaximized) {
       setIsMaximized(true);
-      setPosition({ x: 0, y: 40 });
-      setSize({ width: window.innerWidth, height: window.innerHeight - 140 });
+      setPosition({ x: 0, y: 32 });
+      setSize({ width: window.innerWidth, height: window.innerHeight - 132 });
     } else {
       setIsMaximized(false);
       setPosition(initialPosition);
@@ -74,8 +71,8 @@ const MacWindow = ({
     <div
       ref={windowRef}
       className={cn(
-        "absolute bg-zinc-800/95 backdrop-blur-xl rounded-lg shadow-2xl overflow-hidden border border-zinc-700/50",
-        "transition-shadow duration-200",
+        "absolute rounded-xl overflow-hidden window-shadow",
+        "transition-all duration-300 ease-out",
         className
       )}
       style={{
@@ -84,46 +81,54 @@ const MacWindow = ({
         width: `${size.width}px`,
         height: `${size.height}px`,
         zIndex: zIndex,
-        cursor: isDragging ? 'grabbing' : 'default'
+        cursor: isDragging ? 'grabbing' : 'default',
+        background: 'rgba(30, 30, 40, 0.85)',
+        backdropFilter: 'blur(60px) saturate(180%)',
+        WebkitBackdropFilter: 'blur(60px) saturate(180%)',
+        border: '0.5px solid rgba(255, 255, 255, 0.15)'
       }}
       onClick={onFocus}
     >
       {/* Title Bar */}
       <div
-        className="h-10 bg-zinc-900/90 border-b border-zinc-700/50 flex items-center justify-between px-4 cursor-grab active:cursor-grabbing"
+        className="h-12 flex items-center justify-between px-4 cursor-grab active:cursor-grabbing relative"
         onMouseDown={handleMouseDown}
+        style={{
+          background: 'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.06) 100%)',
+          borderBottom: '0.5px solid rgba(255, 255, 255, 0.1)'
+        }}
       >
-        <div className="flex items-center gap-2 window-controls">
+        <div className="flex items-center gap-2 window-controls z-10">
           <button
             onClick={onClose}
-            className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-600 transition-colors group relative"
+            className="w-3 h-3 rounded-full bg-[#FF5F57] hover:bg-[#FF3B30] transition-all group relative ring-1 ring-black/10"
           >
-            <X className="w-2 h-2 absolute inset-0 m-auto text-red-900 opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={3} />
+            <X className="w-2 h-2 absolute inset-0 m-auto text-[#930007] opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={2.5} />
           </button>
           <button
             onClick={onMinimize}
-            className="w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-600 transition-colors group relative"
+            className="w-3 h-3 rounded-full bg-[#FFBD2E] hover:bg-[#FFA500] transition-all group relative ring-1 ring-black/10"
           >
-            <Minus className="w-2 h-2 absolute inset-0 m-auto text-yellow-900 opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={3} />
+            <Minus className="w-2 h-2 absolute inset-0 m-auto text-[#995700] opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={2.5} />
           </button>
           <button
             onClick={handleMaximize}
-            className="w-3 h-3 rounded-full bg-green-500 hover:bg-green-600 transition-colors group relative"
+            className="w-3 h-3 rounded-full bg-[#28C840] hover:bg-[#1FB135] transition-all group relative ring-1 ring-black/10"
           >
-            <Maximize2 className="w-2 h-2 absolute inset-0 m-auto text-green-900 opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={3} />
+            <Maximize2 className="w-2 h-2 absolute inset-0 m-auto text-[#006400] opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={2.5} />
           </button>
         </div>
 
-        <div className="flex items-center gap-2 text-zinc-400 text-sm font-medium absolute left-1/2 transform -translate-x-1/2">
-          {icon && <span>{icon}</span>}
-          <span>{title}</span>
+        <div className="flex items-center gap-2 text-white/80 text-sm font-medium absolute left-1/2 transform -translate-x-1/2 select-none">
+          {icon && <span className="opacity-80">{icon}</span>}
+          <span className="tracking-tight">{title}</span>
         </div>
 
         <div className="w-20"></div>
       </div>
 
       {/* Window Content */}
-      <div className="h-[calc(100%-2.5rem)] overflow-hidden">
+      <div className="h-[calc(100%-3rem)] overflow-hidden">
         {children}
       </div>
     </div>

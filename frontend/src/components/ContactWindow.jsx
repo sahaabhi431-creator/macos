@@ -1,0 +1,163 @@
+import React, { useState } from 'react';
+import { Mail, Phone, Linkedin, Github, Send, CheckCircle2 } from 'lucide-react';
+import { mockPortfolioData } from '../mock';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Textarea } from './ui/textarea';
+import { toast } from '../hooks/use-toast';
+
+const ContactWindow = () => {
+  const { personal } = mockPortfolioData;
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Mock submission
+    setSubmitted(true);
+    toast({
+      title: "Message Sent!",
+      description: "Thanks for reaching out. I'll get back to you soon.",
+    });
+    setTimeout(() => {
+      setSubmitted(false);
+      setFormData({ name: '', email: '', message: '' });
+    }, 3000);
+  };
+
+  const contactMethods = [
+    {
+      icon: Mail,
+      label: 'Email',
+      value: personal.email,
+      href: `mailto:${personal.email}`,
+      color: 'text-blue-400',
+      bg: 'bg-blue-500/10'
+    },
+    {
+      icon: Phone,
+      label: 'Phone',
+      value: personal.phone,
+      href: `tel:${personal.phone}`,
+      color: 'text-green-400',
+      bg: 'bg-green-500/10'
+    },
+    {
+      icon: Github,
+      label: 'GitHub',
+      value: '@' + personal.portfolio,
+      href: 'https://github.com',
+      color: 'text-purple-400',
+      bg: 'bg-purple-500/10'
+    },
+    {
+      icon: Linkedin,
+      label: 'LinkedIn',
+      value: personal.portfolio,
+      href: 'https://linkedin.com',
+      color: 'text-cyan-400',
+      bg: 'bg-cyan-500/10'
+    }
+  ];
+
+  return (
+    <div className="h-full overflow-auto">
+      <div className="max-w-4xl mx-auto p-8">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 mx-auto mb-4 flex items-center justify-center text-white text-3xl font-bold">
+            {personal.name.split(' ').map(n => n[0]).join('')}
+          </div>
+          <h2 className="text-3xl font-bold text-white mb-2">Let's Connect</h2>
+          <p className="text-zinc-400">Got an idea? A bug to squash? Or just wanna talk tech? I'm in.</p>
+        </div>
+
+        {/* Contact Methods */}
+        <div className="grid grid-cols-2 gap-4 mb-8">
+          {contactMethods.map((method, idx) => (
+            <a
+              key={idx}
+              href={method.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${method.bg} border border-zinc-700/50 rounded-xl p-4 hover:scale-105 transition-transform duration-200 cursor-pointer group`}
+            >
+              <div className="flex items-center gap-3">
+                <div className={`${method.bg} p-3 rounded-lg`}>
+                  <method.icon className={`w-5 h-5 ${method.color}`} />
+                </div>
+                <div className="flex-1">
+                  <div className="text-xs text-zinc-500 mb-1">{method.label}</div>
+                  <div className="text-sm text-white font-medium group-hover:text-blue-400 transition-colors">
+                    {method.value}
+                  </div>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        {/* Contact Form */}
+        <div className="bg-zinc-900/50 border border-zinc-700/50 rounded-xl p-6">
+          <h3 className="text-xl font-semibold text-white mb-4">Send a Message</h3>
+          {submitted ? (
+            <div className="text-center py-12">
+              <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
+              <h4 className="text-xl font-semibold text-white mb-2">Message Sent!</h4>
+              <p className="text-zinc-400">Thanks for reaching out. I'll get back to you soon.</p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-zinc-400 mb-2">Your Name</label>
+                <Input
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="John Doe"
+                  required
+                  className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-zinc-400 mb-2">Your Email</label>
+                <Input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="john@example.com"
+                  required
+                  className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-zinc-400 mb-2">Message</label>
+                <Textarea
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Your message here..."
+                  required
+                  rows={5}
+                  className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500 resize-none"
+                />
+              </div>
+              <Button
+                type="submit"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                <Send className="w-4 h-4 mr-2" />
+                Send Message
+              </Button>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ContactWindow;

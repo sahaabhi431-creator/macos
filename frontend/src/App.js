@@ -99,9 +99,10 @@ function App() {
   };
 
   return (
-    <div className="App h-screen w-screen overflow-hidden bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 relative">
-      {/* macOS Wallpaper */}
-      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=1920')] bg-cover bg-center opacity-40"></div>
+    <div className="App h-screen w-screen overflow-hidden relative">
+      {/* macOS Sonoma Inspired Wallpaper */}
+      <div className="macos-wallpaper"></div>
+      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1920&q=80')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
       
       <MenuBar name={mockPortfolioData.personal.name} />
       

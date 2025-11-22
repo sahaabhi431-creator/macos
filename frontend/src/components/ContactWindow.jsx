@@ -77,21 +77,21 @@ const ContactWindow = () => {
         </div>
 
         {/* Contact Methods */}
-        <div className="grid grid-cols-2 gap-4 mb-8">
+        <div className="grid grid-cols-2 gap-4 mb-10">
           {contactMethods.map((method, idx) => (
             <a
               key={idx}
               href={method.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${method.bg} border border-zinc-700/50 rounded-xl p-4 hover:scale-105 transition-transform duration-200 cursor-pointer group`}
+              className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:scale-105 hover:bg-white/10 transition-all duration-200 cursor-pointer group backdrop-blur-sm"
             >
-              <div className="flex items-center gap-3">
-                <div className={`${method.bg} p-3 rounded-lg`}>
-                  <method.icon className={`w-5 h-5 ${method.color}`} />
+              <div className="flex items-center gap-4">
+                <div className={`${method.bg} p-3 rounded-xl shadow-lg`}>
+                  <method.icon className={`w-6 h-6 ${method.color}`} strokeWidth={2} />
                 </div>
                 <div className="flex-1">
-                  <div className="text-xs text-zinc-500 mb-1">{method.label}</div>
+                  <div className="text-xs text-white/50 mb-1 font-semibold uppercase tracking-wide">{method.label}</div>
                   <div className="text-sm text-white font-medium group-hover:text-blue-400 transition-colors">
                     {method.value}
                   </div>

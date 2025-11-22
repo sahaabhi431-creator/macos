@@ -66,14 +66,14 @@ const ContactWindow = () => {
 
   return (
     <div className="h-full overflow-auto">
-      <div className="max-w-4xl mx-auto p-8">
+      <div className="max-w-4xl mx-auto p-10">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 mx-auto mb-4 flex items-center justify-center text-white text-3xl font-bold">
+        <div className="text-center mb-16">
+          <div className="w-28 h-28 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 mx-auto mb-6 flex items-center justify-center text-white text-4xl font-bold shadow-2xl shadow-blue-500/30 ring-4 ring-white/10">
             {personal.name.split(' ').map(n => n[0]).join('')}
           </div>
-          <h2 className="text-3xl font-bold text-white mb-2">Let's Connect</h2>
-          <p className="text-zinc-400">Got an idea? A bug to squash? Or just wanna talk tech? I'm in.</p>
+          <h2 className="text-4xl font-bold text-white mb-3 tracking-tight">Let's Connect</h2>
+          <p className="text-white/60 text-lg">Got an idea? A bug to squash? Or just wanna talk tech? I'm in.</p>
         </div>
 
         {/* Contact Methods */}
